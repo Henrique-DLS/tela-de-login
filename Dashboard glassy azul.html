@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maré Digital · Painel de vendas</title>
+<meta name="claude:search" content="Dashboard de vendas com tema glassy azul, cartões de vidro translúcido sobre fundo em degradê azul. Mostra receita, pedidos, ticket médio e conversão de uma loja fictícia, com gráfico de linha, barras por dia da semana, rosca de canais e tabela de pedidos recentes. Também conhecido como painel de métricas ou painel administrativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg1:#dbeafe;--bg2:#93c5fd;--bg3:#60a5fa;
+  --glass:rgba(255,255,255,.45);--glass-b:rgba(255,255,255,.75);
+  --text:#0b2447;--muted:#4a6491;--accent:#1d6bf3;--accent2:#00b4d8;
+  --good:#0f9d6e;--bad:#d6455d;--grid:rgba(11,36,71,.12);--shadow:rgba(30,80,170,.25);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg1:#06142e;--bg2:#0b2a63;--bg3:#1456c9;
+  --glass:rgba(255,255,255,.07);--glass-b:rgba(255,255,255,.18);
+  --text:#e8f1ff;--muted:#9db6e0;--accent:#5aa2ff;--accent2:#35d0ee;
+  --good:#4ade9d;--bad:#ff7d92;--grid:rgba(232,241,255,.12);--shadow:rgba(0,0,0,.45);
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg1:#06142e;--bg2:#0b2a63;--bg3:#1456c9;
+  --glass:rgba(255,255,255,.07);--glass-b:rgba(255,255,255,.18);
+  --text:#e8f1ff;--muted:#9db6e0;--accent:#5aa2ff;--accent2:#35d0ee;
+  --good:#4ade9d;--bad:#ff7d92;--grid:rgba(232,241,255,.12);--shadow:rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);
+  min-height:100vh;background:linear-gradient(145deg,var(--bg1),var(--bg2) 55%,var(--bg3));
+  background-attachment:fixed;position:relative;overflow-x:hidden;line-height:1.45;
+}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;pointer-events:none}
+body::before{width:420px;height:420px;background:var(--accent2);top:-120px;right:-80px}
+body::after{width:480px;height:480px;background:var(--accent);bottom:-160px;left:-120px}
+.app{position:relative;z-index:1;display:grid;grid-template-columns:230px 1fr;gap:20px;padding:20px;max-width:1280px;margin:0 auto}
+.glass{
+  background:var(--glass);border:1px solid var(--glass-b);border-radius:22px;
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:0 10px 34px -12px var(--shadow),inset 0 1px 0 var(--glass-b);
+}
+aside{padding:22px 16px;display:flex;flex-direction:column;gap:6px;height:calc(100vh - 40px);position:sticky;top:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;padding:0 8px 18px}
+.logo i{width:32px;height:32px;border-radius:11px;background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 6px 16px -4px var(--accent)}
+nav a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;color:var(--muted);text-decoration:none;font-weight:500;font-size:14px;transition:background .2s,color .2s}
+nav a:hover{background:var(--glass);color:var(--text)}
+nav a.on{background:var(--glass-b);color:var(--text);font-weight:700}
+nav a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.user{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px;border-radius:16px;background:var(--glass)}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.user small{color:var(--muted);display:block;font-size:12px}
+main{display:grid;gap:20px;min-width:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:26px;font-weight:800;letter-spacing:-.02em}
+header p{color:var(--muted);font-size:14px}
+.tools{display:flex;gap:8px}
+.seg{display:flex;padding:4px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-b)}
+.seg button{border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:10px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;box-shadow:0 4px 12px -4px var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.kpi{padding:20px}
+.kpi span{color:var(--muted);font-size:13px;font-weight:500}
+.kpi b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;margin:6px 0 4px}
+.kpi em{font-style:normal;font-size:13px;font-weight:700}
+.up{color:var(--good)}.down{color:var(--bad)}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.row2{display:grid;grid-template-columns:1fr 2fr;gap:20px}
+.card{padding:22px;min-width:0}
+.card h2{font-size:16px;font-weight:700;margin-bottom:2px}
+.card .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+svg.chart{width:100%;height:auto;display:block;overflow:visible}
+svg text{fill:var(--muted);font:500 11px "Manrope",system-ui,sans-serif}
+.legend{display:grid;gap:8px;margin-top:14px;font-size:13px}
+.legend div{display:flex;justify-content:space-between;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
+th{text-align:left;color:var(--muted);font-weight:500;font-size:13px;padding:0 10px 10px}
+td{padding:12px 10px;border-top:1px solid var(--grid)}
+td:last-child,th:last-child{text-align:right}
+.tag{padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--glass-b)}
+.t-ok{color:var(--good)}.t-wait{color:var(--accent)}.t-late{color:var(--bad)}
+@media (max-width:980px){
+  .app{grid-template-columns:1fr}
+  aside{position:static;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:12px}
+  .logo{padding:0 8px}nav{display:flex;gap:4px}nav a span{display:none}.user{display:none}
+  .kpis{grid-template-columns:repeat(2,1fr)}.row,.row2{grid-template-columns:1fr}
+}
+@media (max-width:520px){.kpis{grid-template-columns:1fr}h1{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="glass">
+    <div class="logo"><i></i>Maré Digital</div>
+    <nav aria-label="Menu principal">
+      <a href="#visao" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>Visão geral</span></a>
+      <a href="#pedidos"><svg viewBox="0 0 24 24"><path d="M6 6h15l-2 9H8L6 3H3"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span>Pedidos</span></a>
+      <a href="#clientes"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.200-5.500 6.500-5.500s5.900 2 6.500 5.500M16 4.500a3.500 3.500 0 010 7M18 14.800c1.900.7 3.100 2.400 3.500 5.200"/></svg><span>Clientes</span></a>
+      <a href="#estoque"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></svg><span>Estoque</span></a>
+      <a href="#ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.400 15a1.700 1.700 0 00.3 1.800l.1.1a2 2 0 11-2.800 2.800l-.1-.1a1.700 1.700 0 00-1.800-.3 1.700 1.700 0 00-1 1.500V21a2 2 0 11-4 0v-.1a1.700 1.700 0 00-1.100-1.500 1.700 1.700 0 00-1.800.3l-.1.1a2 2 0 11-2.800-2.800l.1-.1a1.700 1.700 0 00.3-1.800 1.700 1.700 0 00-1.500-1H3a2 2 0 110-4h.1a1.700 1.700 0 001.500-1.100 1.700 1.700 0 00-.3-1.800l-.1-.1a2 2 0 112.800-2.800l.1.1a1.700 1.700 0 001.800.3H9a1.700 1.700 0 001-1.500V3a2 2 0 114 0v.1a1.700 1.700 0 001 1.500 1.700 1.700 0 001.800-.3l.1-.1a2 2 0 112.800 2.800l-.1.1a1.700 1.700 0 00-.3 1.800V9a1.700 1.700 0 001.500 1H21a2 2 0 110 4h-.1a1.700 1.700 0 00-1.500 1z"/></svg><span>Ajustes</span></a>
+    </nav>
+    <div class="user"><div class="av">LM</div><div><b>Larissa Moura</b><small>Gerente de vendas</small></div></div>
+  </aside>
+
+  <main id="visao">
+    <header>
+      <div><h1>Painel de vendas</h1><p>Dados fictícios · atualizado hoje às 09:42</p></div>
+      <div class="tools seg" role="group" aria-label="Período">
+        <button>7 dias</button><button class="on">30 dias</button><button>12 meses</button>
+      </div>
+    </header>
+
+    <section class="kpis" aria-label="Indicadores">
+      <div class="kpi glass"><span>Receita</span><b>R$ 128.430</b><em class="up">▲ 12,4% vs. mês anterior</em></div>
+      <div class="kpi glass"><span>Pedidos</span><b>1.284</b><em class="up">▲ 8,1% vs. mês anterior</em></div>
+      <div class="kpi glass"><span>Ticket médio</span><b>R$ 100,02</b><em class="up">▲ 3,9% vs. mês anterior</em></div>
+      <div class="kpi glass"><span>Taxa de conversão</span><b>3,8%</b><em class="down">▼ 0,3 p.p. vs. mês anterior</em></div>
+    </section>
+
+    <section class="row">
+      <div class="card glass"><h2>Receita ao longo do ano</h2><p class="sub">Em milhares de reais</p><svg id="line" class="chart" viewBox="0 0 640 260" role="img" aria-label="Gráfico de linha da receita mensal"></svg></div>
+      <div class="card glass"><h2>Vendas por canal</h2><p class="sub">Participação nos pedidos</p><svg id="donut" class="chart" viewBox="0 0 200 200" style="max-width:200px;margin:auto" role="img" aria-label="Gráfico de rosca por canal"></svg><div class="legend" id="legend"></div></div>
+    </section>
+
+    <section class="row2" id="pedidos">
+      <div class="card glass"><h2>Pedidos por dia da semana</h2><p class="sub">Média dos últimos 30 dias</p><svg id="bars" class="chart" viewBox="0 0 300 220" role="img" aria-label="Gráfico de barras por dia da semana"></svg></div>
+      <div class="card glass"><h2>Pedidos recentes</h2><p class="sub">Últimas movimentações da loja</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Pedido</th><th>Cliente</th><th>Status</th><th>Valor</th></tr></thead>
+          <tbody>
+            <tr><td>#4821</td><td>Rafael Duarte</td><td><span class="tag t-ok">Entregue</span></td><td>R$ 189,90</td></tr>
+            <tr><td>#4820</td><td>Camila Prado</td><td><span class="tag t-wait">Em transporte</span></td><td>R$ 74,50</td></tr>
+            <tr><td>#4819</td><td>Bruno Teixeira</td><td><span class="tag t-ok">Entregue</span></td><td>R$ 312,00</td></tr>
+            <tr><td>#4818</td><td>Helena Souza</td><td><span class="tag t-late">Atrasado</span></td><td>R$ 56,80</td></tr>
+            <tr><td>#4817</td><td>Thiago Nunes</td><td><span class="tag t-wait">Em separação</span></td><td>R$ 148,20</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  function el(p,n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e}
+  function defs(svg,id,c1,c2,vertical){
+    var d=el(svg,"defs",{});var g=el(d,"linearGradient",{id:id,x1:0,y1:0,x2:vertical?0:1,y2:vertical?1:0});
+    el(g,"stop",{offset:"0%","stop-color":c1});el(g,"stop",{offset:"100%","stop-color":c2});
+  }
+  var A="var(--accent)",B="var(--accent2)";
+
+  /* linha */
+  var m=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  var v=[62,71,68,84,92,88,101,97,109,115,122,128];
+  var s=document.getElementById("line"),W=640,H=260,L=34,R=10,T=14,Bt=28,max=140;
+  defs(s,"fl",A,"transparent",true);defs(s,"sl",B,A,false);
+  for(var g=0;g<=4;g++){var y=T+(H-T-Bt)*g/4;el(s,"line",{x1:L,x2:W-R,y1:y,y2:y,stroke:"var(--grid)"});el(s,"text",{x:L-8,y:y+4,"text-anchor":"end"},Math.round(max-max*g/4))}
+  var pts=v.map(function(n,i){return [L+(W-L-R)*i/11,T+(H-T-Bt)*(1-n/max)]});
+  var d="M"+pts.map(function(p){return p[0]+","+p[1]}).join(" L");
+  el(s,"path",{d:d+" L"+pts[11][0]+","+(H-Bt)+" L"+pts[0][0]+","+(H-Bt)+"Z",fill:"url(#fl)",opacity:.35});
+  el(s,"path",{d:d,fill:"none",stroke:"url(#sl)","stroke-width":3,"stroke-linecap":"round","stroke-linejoin":"round"});
+  pts.forEach(function(p,i){el(s,"text",{x:p[0],y:H-8,"text-anchor":"middle"},m[i]);if(i==11){el(s,"circle",{cx:p[0],cy:p[1],r:5,fill:B,stroke:"#fff","stroke-width":2});el(s,"text",{x:p[0],y:p[1]-12,"text-anchor":"end",style:"font-weight:700"},"R$ 128 mil")}});
+
+  /* rosca */
+  var data=[["Site próprio",42,"#1d6bf3"],["Marketplaces",28,"#00b4d8"],["Instagram",18,"#7cb8ff"],["WhatsApp",12,"#9be7f5"]];
+  var dn=document.getElementById("donut"),r=70,c=2*Math.PI*r,off=0;
+  data.forEach(function(x){var len=c*x[1]/100;el(dn,"circle",{cx:100,cy:100,r:r,fill:"none",stroke:x[2],"stroke-width":22,"stroke-dasharray":(len-3)+" "+(c-len+3),"stroke-dashoffset":-off,transform:"rotate(-90 100 100)"});off+=len});
+  el(dn,"text",{x:100,y:104,"text-anchor":"middle",style:"font-size:26px;font-weight:800;fill:var(--text)"},"1.284");
+  el(dn,"text",{x:100,y:122,"text-anchor":"middle"},"pedidos");
+  var lg=document.getElementById("legend");
+  data.forEach(function(x){var d=document.createElement("div");d.innerHTML='<span><i style="background:'+x[2]+'"></i>'+x[0]+'</span><b>'+x[1]+'%</b>';lg.appendChild(d)});
+
+  /* barras */
+  var dias=["seg","ter","qua","qui","sex","sáb","dom"],q=[38,42,45,51,64,72,41];
+  var b=document.getElementById("bars");defs(b,"gb",B,A,true);
+  q.forEach(function(n,i){var h=n/80*170,x=14+i*41;el(b,"rect",{x:x,y:190-h,width:28,height:h,rx:9,fill:"url(#gb)",opacity:n==72?1:.6});el(b,"text",{x:x+14,y:208,"text-anchor":"middle"},dias[i]);if(n==72)el(b,"text",{x:x+14,y:182-h,"text-anchor":"middle",style:"font-weight:700;fill:var(--text)"},n)});
+
+  /* período (visual) */
+  document.querySelectorAll(".seg button").forEach(function(btn){btn.addEventListener("click",function(){document.querySelectorAll(".seg button").forEach(function(o){o.classList.remove("on")});btn.classList.add("on")})});
+  document.querySelectorAll("nav a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();document.querySelectorAll("nav a").forEach(function(o){o.classList.remove("on")});a.classList.add("on")})});
+})();
+</script>
+</body>
+</html>
